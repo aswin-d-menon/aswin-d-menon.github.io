@@ -1,705 +1,504 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aswin D Menon</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23102a43'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f7f5f0' font-family='Georgia,serif' font-size='30' font-weight='600'>AM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f5f0;--surface:#fff;--ink:#102a43;--text:#344054;--muted:#667085;--gold:#9a6a14;--rule:#d8d2c5;--width:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;color:var(--text);background:var(--paper);font:16px/1.7 Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(calc(100% - 40px),var(--width));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.98);border-bottom:1px solid var(--rule)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:30px}
+.brand{color:var(--ink);font:600 27px Newsreader,serif;white-space:nowrap}
+.brand:after{display:inline-block;width:6px;height:6px;margin-left:7px;background:var(--gold);border-radius:50%;vertical-align:4px;content:""}
+nav{display:flex;overflow-x:auto}
+nav a{padding:10px 13px;color:var(--muted);border-bottom:2px solid transparent;font-size:13px;font-weight:600;white-space:nowrap}
+nav a:hover,nav a.active{color:var(--ink);border-bottom-color:var(--gold)}
+main{flex:1}
+.screen{min-height:calc(100vh - 74px);padding:75px 0 100px}
+.screen[hidden]{display:none}
+.heading{margin:0 0 55px;color:var(--ink);font:600 clamp(46px,6vw,70px)/1 Newsreader,serif;letter-spacing:-.04em}
+.year{margin:0 0 35px;color:var(--ink);font-size:38px}
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:center;gap:90px}
+.about h1{margin:0 0 24px;color:var(--ink);font:600 clamp(60px,8vw,96px)/.95 Newsreader,serif;letter-spacing:-.055em}
+.about p{max-width:720px;font-size:19px}
+.portrait{position:relative;width:min(100%,370px);aspect-ratio:1;margin:auto}
+.portrait:after{position:absolute;z-index:-1;inset:16px -16px -16px 16px;border:1px solid var(--gold);content:""}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.card img,.detail-image{width:100%;height:100%;object-fit:contain;background:var(--surface)}
+.portrait img{object-position:50% 28%;filter:saturate(.75) contrast(1.03)}
+.button,.back,.links a{display:inline-block;padding:10px 16px;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:3px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.button:hover,.back:hover,.links a:hover{color:#fff;background:var(--gold);border-color:var(--gold)}
+.more{max-width:940px;margin-top:65px;padding-top:45px;border-top:1px solid var(--rule);font:25px/1.55 Newsreader,serif}
+.more[hidden]{display:none}
+.cards{display:grid;gap:45px}
+.card{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center;gap:32px;padding:5px;border-radius:8px}
+.card:hover{background:rgba(255,255,255,.65)}
+.card img{height:170px;border-radius:8px;box-shadow:0 8px 18px rgba(16,42,67,.1)}
+.card h2{margin:0 0 8px;color:var(--ink);font-size:24px;line-height:1.35}
+.card p{margin:5px 0}
+.meta{color:var(--muted)}
+.status{color:var(--gold);font-style:italic}
+.detail{max-width:960px}
+.back{margin-bottom:30px}
+.detail-image{height:min(48vw,460px);margin-bottom:35px;border-radius:10px}
+.detail h1{margin:0 0 12px;color:var(--ink);font:600 clamp(38px,6vw,62px)/1.05 Newsreader,serif;letter-spacing:-.035em}
+.detail h2{margin:40px 0 12px;color:var(--ink);font-size:24px}
+.detail li{margin-bottom:9px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.related{display:grid;gap:8px;margin-top:15px}
+.related a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.contact{color:rgba(255,255,255,.78);background:var(--ink);border-top:4px solid var(--gold)}
+.contact-inner{padding:50px 0}
+.contact h2{margin:0 0 25px;color:#fff;font:500 32px Newsreader,serif}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.18)}
+.contact article{padding:22px;background:var(--ink)}
+.contact h3{margin:0 0 6px;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.contact a:hover{color:#fff;text-decoration:underline}
+.information-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--rule);font:15px/1.6 Inter,sans-serif}
+.information-block h2{margin:0 0 16px;color:var(--ink);font:600 24px Newsreader,serif}
+.information-block h3{margin:16px 0 6px;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.information-block p{margin:0 0 14px;font-size:15px;color:var(--text)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.skills-grid h3{margin-top:0}
+.simple-list{margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:var(--text)}
+.simple-list li{margin-bottom:3px}
+@media(max-width:800px){.header-inner{display:block;padding:15px 0 8px}.brand{display:block;margin-bottom:7px}.about{grid-template-columns:1fr;gap:55px}.portrait{margin-left:0}.card{grid-template-columns:180px minmax(0,1fr)}.card img{height:135px}.contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.container{width:calc(100% - 28px)}.screen{padding:50px 0 70px}.about h1{font-size:56px}.about p{font-size:16px}.portrait{width:calc(100% - 16px)}.card{grid-template-columns:1fr;gap:15px}.card img{height:210px}.contact-grid{grid-template-columns:1fr}.detail-image{height:250px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#about">Aswin D Menon</a>
+    <nav>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#publications" data-nav="publications">Publications</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="assets/Aswin_D_Menon_CV.pdf">CV</a>
+    </nav>
+  </div>
+</header>
 
-    <head>
-        <meta charset="utf-8">
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <title>Aswin D Menon</title>
-        <meta name="description" content="">
-        <meta name="keywords" content="">
-
-        <!-- Favicons -->
-        <link href="assets/img/favicon.png" rel="icon">
-        <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com" rel="preconnect">
-        <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-        <!-- Vendor CSS Files -->
-        <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-        <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-        <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-        <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-        <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-        <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-        <!-- Main CSS File -->
-        <link href="assets/css/main.css" rel="stylesheet">
-
-        <!-- =======================================================
-            * Template Name: Selecao
-            * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-            * Updated: Aug 07 2024 with Bootstrap v5.3.3
-            * Author: BootstrapMade.com
-            * License: https://bootstrapmade.com/license/
-            ======================================================== -->
-    </head>
-
-    <body class="index-page">
-
-        <header id="header" class="header d-flex align-items-center fixed-top">
-            <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-                <a href="index.html" class="logo d-flex align-items-center">
-                    <h1 class="sitename">Aswin D Menon</h1>
-                </a>
-
-                <nav id="navmenu" class="navmenu">
-                    <ul>
-                        <li><a href="#hero" class="active">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#education">Education</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#publications">Publications</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-                </nav>
-
-            </div>
-        </header>
-
-        <main class="main">
-
-            <!-- Hero Section -->
-            <section id="hero" class="hero section dark-background">
-
-                <div id="hero-carousel" data-bs-interval="5000" class="container carousel carousel-fade" data-bs-ride="carousel">
-
-                    <!-- Slide 1 -->
-                    <div class="carousel-item active">
-                        <div class="carousel-container">
-                            <h2 class="animate__animated animate__fadeInDown">Aswin D Menon</h2>
-                            <p class="animate__animated animate__fadeInUp">I am a graduate student at the University of Michigan, Ann Arbor, pursuing an MS degree in Aerospace Engineering. My interests lie in Robotics, Safety-Critical Control Systems, Autonomous Systems, and Motion Planning &amp; Navigation.</p>
-                            <a href="#about" class="btn-get-started animate__animated animate__fadeInUp scrollto">Read More</a>
-                            <button onclick="document.location='./assets/Aswin_D_Menon_CV.pdf'" class="btn-resume animate__animated animate__fadeInUp">Resume</button>
-                        </div>
-                    </div>
-                </div>
-
-                <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28 " preserveAspectRatio="none">
-                    <defs>
-                    <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
-                    </defs>
-                    <g class="wave1">
-                        <use xlink:href="#wave-path" x="50" y="3"></use>
-                    </g>
-                    <g class="wave2">
-                    <use xlink:href="#wave-path" x="50" y="0"></use>
-                    </g>
-                    <g class="wave3">
-                    <use xlink:href="#wave-path" x="50" y="9"></use>
-                    </g>
-                </svg>
-
-            </section><!-- /Hero Section -->
-
-
-            <!-- About Section -->
-            <section id="about" class="about section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>About</h2>
-                    <p>Who I am</p>
-                </div><!-- End Section Title -->
-
-                <div class="container" data-aos="fade-up">
-                    <p>
-                        I'm Aswin D Menon, a graduate student at the University of Michigan, Ann Arbor, pursuing an MS in Aerospace Engineering. My research, conducted at the Distributed Autonomous Systems and Control (DASC) Lab under Prof. Dimitra Panagou, focuses on safety-critical control for autonomous multi-robot systems — spanning backup safety filters (Backup CBF, MPS, gatekeeper), perception-limited exploration (SEAMLiS), and event-triggered algorithms that reduce computational cost while preserving safety guarantees. I am also interested in motion planning, autonomous navigation, and applying advanced control theory to real robotic platforms. I am committed to pushing the frontiers of safe, intelligent autonomy through rigorous research and innovative design.
-                    </p>
-                </div>
-            </section><!-- /About Section -->
-
-
-            <!-- Skills Section -->
-            <section id="skills" class="about section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Skills</h2>
-                    <p>What I'm good at</p>
-                </div><!-- End Section Title -->
-
-                <div class="container">
-                    <div class="row gy-4">
-                        <div class="col-lg-4 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Python</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>C</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>MATLAB</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Arduino</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-4 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>ROS / ROS2</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Gazebo</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>RViz</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>IPG CarMaker</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>dSPACE ControlDesk</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-4 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>MATLAB / Simulink</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Fusion 360</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Pix4Dmapper</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>LaTeX</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Visual Basic</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section><!-- /Skills Section -->
-
-
-            <!-- Education Section -->
-            <section id="education" class="about section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
+<main>
+  <section id="about" class="screen">
+    <div class="container about">
+        <div>
+            <h1>Aswin D Menon</h1>
+            <p>I am a graduate student pursuing a master’s degree in Aerospace Engineering at the University of Michigan, Ann Arbor. I am currently working with Prof. Dimitra Panagou at the Distributed Autonomous Systems and Control (DASC) Lab, where my research focuses on safety-critical control for autonomous systems. My broader research interests include nonlinear control and robotics.</p>
+            <button class="button" id="more-button">Read More</button>
+            <div class="more" id="more" hidden>I am a graduate student pursuing a master’s degree in Aerospace Engineering at the University of Michigan, Ann Arbor. I currently work with Prof. Dimitra Panagou at the Distributed Autonomous Systems and Control (DASC) Lab, where my research focuses on safety-critical control for autonomous systems. My recent work involves the analysis and development of backup-based safety filters, safety in perception-limited multi-robot exploration, and event-triggered approaches to improving the computational efficiency of safety filters while preserving their theoretical guarantees. More broadly, I am interested in nonlinear control and robotics. What particularly interests me is the challenge of developing control algorithms that balance safety, performance, and computational efficiency, while bridging the gap between theoretical developments and their practical implementation on autonomous systems.
+                <div class="information-grid">
+                <article class="information-block">
                     <h2>Education</h2>
-                    <p>Where I've studied</p>
-                </div><!-- End Section Title -->
-
-                <div class="container">
-                    <div class="container" data-aos="fade-up">
-                        <h3>Master of Science in Engineering (2025 to Present)</h3>
-                        <h5>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;in Aerospace Engineering</h5>
-                        <p class="fst-italic">
-                        University of Michigan, Ann Arbor &nbsp;|&nbsp; CGPA: 4.0 / 4.0 (current) &nbsp;|&nbsp; Expected 2027
-                        </p>
+                    <h3>Master of Science in Engineering</h3>
+                    <p>Aerospace Engineering<br>University of Michigan, Ann Arbor<br>2025 to Present · Expected 2027<br>CGPA: 4.0 / 4.0 (current)</p>
+                    <h3>Bachelor of Technology</h3>
+                    <p>Aerospace Engineering<br>Indian Institute of Technology, Kharagpur<br>2021 to 2025<br>CGPA: 8.77 / 10</p>
+                </article>
+                <article class="information-block">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-grid">
+                    <div><h3>Languages</h3><ul class="simple-list"><li>Python</li><li>C</li><li>MATLAB</li><li>Arduino</li><li>Visual Basic</li><li>LaTeX</li></ul></div>
+                    <div><h3>Software</h3><ul class="simple-list"><li>ROS / ROS2</li><li>Gazebo</li><li>RViz</li><li>IPG CarMaker</li><li>dSPACE ControlDesk</li><li>MATLAB / Simulink</li><li>Fusion 360</li><li>Pix4Dmapper</li></ul></div>
                     </div>
-                    <div class="container" data-aos="fade-up">
-                        <h4>Coursework</h4>
-                    </div>
-                    <div class="row gy-4">
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Model Predictive Control</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Online Learning for Control</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Motion Planning and Control</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Non-Linear Systems and Control</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Navigation and Guidance of Aerospace Vehicles</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Intermediate Dynamics</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="container mt-5">
-                    <div class="container" data-aos="fade-up">
-                        <h3>Bachelor of Technology (2021 to 2025)</h3>
-                        <h5>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;in Aerospace Engineering</h5>
-                        <p class="fst-italic">
-                        Indian Institute of Technology, Kharagpur &nbsp;|&nbsp; CGPA: 8.77 / 10
-                        </p>
-                    </div>
-                    <div class="container" data-aos="fade-up">
-                        <h4>Coursework</h4>
-                    </div>
-                    <div class="row gy-4">
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Automatic Control of Aircraft</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Flight Stability and Control</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Space Dynamics</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Introduction to Flight Vehicle Controls</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Mechanics of Flight</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Motion Planning and Control</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Embedded Control Systems</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Systems Laboratory</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Robotics</span></li>
-                            </ul>
-                        </div>
-                        <div class="col-lg-3 content" data-aos="fade-up" data-aos-delay="100">
-                            <ul>
-                                <li><i class="bi bi-check2-circle"></i> <span>Introduction to Helicopter Engineering</span></li>
-                                <li><i class="bi bi-check2-circle"></i> <span>Dynamics for Aerospace Engineer</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section><!-- /Education Section -->
-
-
-            <!-- Experience Section -->
-            <section id="experience" class="projects section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Experience</h2>
-                    <p>Where I've worked</p>
-                </div><!-- End Section Title -->
-
-                <div class="container">
-                    <ul class="nav nav-tabs row d-flex" data-aos="fade-up" data-aos-delay="100">
-                        <li class="nav-item col-4">
-                            <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#experience-tab-1">
-                                <i class="bi bi-map"></i>
-                                <h4 class="d-none d-lg-block">Graduate Research | Distributed Autonomous Systems and Control Lab</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab-2">
-                                <i class="bi bi-car-front"></i>
-                                <h4 class="d-none d-lg-block">Engineering Intern | Magna Electronics Inc.</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab-3">
-                                <i class="bi bi-map"></i>
-                                <h4 class="d-none d-lg-block">Undergraduate Research | Unmanned Aerial Vehicles Lab</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab-4">
-                                <i class="bi bi-wind"></i>
-                                <h4 class="d-none d-lg-block">Research Intern | RWR&amp;DC</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#experience-tab-5">
-                                <i class="bi bi-airplane"></i>
-                                <h4 class="d-none d-lg-block">Summer Intern | Aircraft Division</h4>
-                            </a>
-                        </li>
-                    </ul><!-- End Tab Nav -->
-
-                    <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-
-                        <!-- DASC Graduate Research -->
-                        <div class="tab-pane fade active show" id="experience-tab-1">
-                            <div class="row">
-                                <h3>Graduate Research | Distributed Autonomous Systems and Control Lab</h3>
-                                <p class="fst-italic">
-                                    Prof. Dimitra Panagou | September 2025 – Present
-                                </p>
-
-                                <h5 class="mt-3">1. Comparative Review of Backup Safety Filters</h5>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Conducted a unified comparative analysis of Backup Control Barrier Functions (CBFs), Model Predictive Shielding (MPS), and gatekeeper safety filters, formulating theoretical proofs that explicitly connect their filter-inactive sets.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Architected reach-avoid and dynamic highway overtake simulation scenarios to benchmark failure modes and evaluate the conservatism of each backup policy.</span></li>
-                                </ul>
-
-                                <h5 class="mt-2">2. SEAMLiS — Perception-Limited Multi-Robot Exploration</h5>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Helped in development of the SEAMLiS modular safety framework to guarantee collision-free decentralized multi-robot exploration under finite sensing ranges and limited fields of view.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Implemented the algorithmic architecture and designed randomized multi-robot simulation scenarios to rigorously benchmark collision avoidance and coverage efficiency against standard visibility-promoting baselines.</span></li>
-                                </ul>
-
-                                <h5 class="mt-2">3. Event-Triggered Gatekeeper (ET-GK)</h5>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Engineered the Event-Triggered Gatekeeper (ET-GK) algorithm, introducing a computationally lightweight trigger metric to bypass expensive online switching-time validations while strictly preserving recursive feasibility.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed unicycle robot navigation simulations in cluttered environments to validate the algorithm, successfully proving a 64% reduction in mean computational time compared to standard time-triggered approaches.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <!-- Magna Electronics -->
-                        <div class="tab-pane fade" id="experience-tab-2">
-                            <div class="row">
-                                <h3>Engineering Intern | ADAS Features Algorithm Development Team</h3>
-                                <p class="fst-italic">
-                                    Magna Electronics Inc. | May 2026 – August 2026
-                                </p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Optimized the velocity controller of the Trained Parking Assist (TPA) feature utilizing in-vehicle testing and log analysis.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Improved the curvature-based slowdown of the ACC velocity controller and validated the behavior in CarMaker simulations.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated the TPA model with other low-speed features and validated back-to-back feature behavior in vehicle &amp; simulation.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <!-- UAV Lab -->
-                        <div class="tab-pane fade" id="experience-tab-3">
-                            <div class="row">
-                                <h3>Undergraduate Research | Unmanned Aerial Vehicles Lab</h3>
-                                <p class="fst-italic">
-                                    Prof. Sikha Hota | August 2024 – July 2025
-                                </p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Implemented Biased PNG, Two-Stage PNG, and Time-to-go Polynomial Guidance laws for 2D missile interception scenarios considering acceleration and FOV constraints.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Adapted multi-planar guidance laws for 3D interception, successfully eliminating lateral acceleration profile discontinuities.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed a 2-planar 3-Staged 3D Impact Angle Control Guidance (IACG) law capable of achieving any terminal impact direction.</span></li>
-                                    <button onclick="document.location='./assets/BTP2_Report_Aswin D Menon_final.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <!-- HAL RWR&DC -->
-                        <div class="tab-pane fade" id="experience-tab-4">
-                            <div class="row">
-                                <h3>Research Intern | RWR&amp;DC</h3>
-                                <p class="fst-italic">
-                                    Hindustan Aeronautics Ltd | May 2024 – July 2024
-                                </p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Analyzed the AFCS (Automatic Flight Control System) and actuator mechanisms of a semi-autonomous helicopter.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated Pitt-Peters dynamic inflow model into the helicopter dynamics simulator to improve transient response predictions.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Validated simulation results against flight test data for collective dump inputs, identifying areas for future development.</span></li>
-                                    <button onclick="document.location='./assets/HAL_Internship_report.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                    <button onclick="document.location='./assets/HAL Certificate 2.jpeg'" class="btn-resume animate__animated animate__fadeInUp">Certificate</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <!-- HAL Aircraft Division -->
-                        <div class="tab-pane fade" id="experience-tab-5">
-                            <div class="row">
-                                <h3>Summer Intern | Aircraft Division</h3>
-                                <p class="fst-italic">
-                                    Hindustan Aeronautics Ltd | June 2023
-                                </p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Gained hands-on exposure to processes from machining to final assembly of various Hawk, Jaguar, and LCA Tejas aircrafts.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Acquired in-depth knowledge of system integration through immersive training in aircraft hangars and production facilities.</span></li>
-                                    <button onclick="document.location='./assets/HAL Certificate 1.jpeg'" class="btn-resume animate__animated animate__fadeInUp">Certificate</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                    </div>
-                </div>
-            </section><!-- /Experience Section -->
-
-
-            <!-- Projects Section -->
-            <section id="projects" class="projects section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Projects</h2>
-                    <p>What I've done</p>
-                </div><!-- End Section Title -->
-
-                <div class="container">
-                    <ul class="nav nav-tabs row d-flex" data-aos="fade-up" data-aos-delay="100">
-                        <li class="nav-item col-4">
-                            <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#projects-tab-1">
-                                <i class="bi bi-sliders"></i>
-                                <h4 class="d-none d-lg-block">Model Predictive Control</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-2">
-                                <i class="bi bi-arrow-repeat"></i>
-                                <h4 class="d-none d-lg-block">Nonlinear Control of an Inverted Pendulum</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-3">
-                                <i class="bi bi-robot"></i>
-                                <h4 class="d-none d-lg-block">Unitree Go2 High-Speed Trajectory Controller</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-4">
-                                <i class="bi bi-cpu"></i>
-                                <h4 class="d-none d-lg-block">Online Learning for Control</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-5">
-                                <i class="bi bi-compass"></i>
-                                <h4 class="d-none d-lg-block">Aerospace Navigation and Guidance</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-6">
-                                <i class="bi bi-map"></i>
-                                <h4 class="d-none d-lg-block">Aerial 2D Mapping and Estimation of Forest Area Cover</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-7">
-                                <i class="bi bi-fire"></i>
-                                <h4 class="d-none d-lg-block">Aerial Carbon Emission Monitoring System</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-8">
-                                <i class="bi bi-wind"></i>
-                                <h4 class="d-none d-lg-block">CFD Analysis of Sports Ball Aerodynamics</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-9">
-                                <i class="bi bi-airplane"></i>
-                                <h4 class="d-none d-lg-block">Design and Analysis of a Quad-Wing Flapping Prototype</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-10">
-                                <i class="bi bi-droplet"></i>
-                                <h4 class="d-none d-lg-block">Qualitative Study on Worthington Jets</h4>
-                            </a>
-                        </li>
-                        <li class="nav-item col-4">
-                            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#projects-tab-11">
-                                <i class="bi bi-cloud-drizzle"></i>
-                                <h4 class="d-none d-lg-block">Smart Irrigation System</h4>
-                            </a>
-                        </li>
-                    </ul><!-- End Tab Nav -->
-
-                    <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
-
-                        <div class="tab-pane fade active show" id="projects-tab-1">
-                            <div class="row">
-                                <h3>Academic Project | Model Predictive Control</h3>
-                                <p class="fst-italic">Prof. Ilya Kolmanovsky | Jan 2026 – April 2026</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Engineered a constrained MPC using a dual projected gradient QP solver to achieve offset-free yaw rate tracking for vehicles.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated soft constraints via slack variables to ensure robust control performance against simulated plant-model mismatches.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-2">
-                            <div class="row">
-                                <h3>Academic Project | Nonlinear Control of an Inverted Pendulum</h3>
-                                <p class="fst-italic">Prof. Inigo Incer | Jan 2026 – April 2026</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Engineered a full-state feedback controller for a nonlinear underactuated system using dimensionless state transformations.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Implemented a Luenberger observer-based dynamic compensator to estimate velocities and to verify closed-loop stability.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-3">
-                            <div class="row">
-                                <h3>Unitree Go2 High-Speed Trajectory Controller</h3>
-                                <p class="fst-italic">Dimensional OS (Open Source) | Feb 2026</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Upgraded the control architecture from a 10 Hz reactive model to a 100 Hz setup with a ROS adapter for high-speed tracking.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed an adaptive Pure Pursuit and PID Cross-Track controller alongside a novel velocity profiler to stop lateral drifts.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-4">
-                            <div class="row">
-                                <h3>Academic Project | Online Learning for Control</h3>
-                                <p class="fst-italic">Prof. Vasileios Tzoumas | Sep 2025 – Dec 2025</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Implemented an adaptive SSI-MPC in ROS2 utilizing Recursive Least Squares and predictors for unknown UAV dynamics.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated Acados-based solvers in a Gazebo SITL for high-speed multi-drone trajectory tracking against wind disturbances.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-5">
-                            <div class="row">
-                                <h3>Academic Project | Aerospace Navigation and Guidance</h3>
-                                <p class="fst-italic">Prof. Giusy Falcone | Sep 2025 – Dec 2025</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Engineered a discrete-time Kalman Filter for accurate state estimation under Gaussian process and measurement noise.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed a computationally efficient pursuit guidance law for dynamic target interception in a high-speed engagement case.</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-6">
-                            <div class="row">
-                                <h3>Aerial 2D Mapping and Estimation of Forest Area Cover</h3>
-                                <p class="fst-italic">Prof. Sandeep Saha | Jan 2024 – Apr 2024</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Automated semantic segmentation and large-scale environmental perception via a U-Net CNN utilizing aerial drone imagery.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Constructed maps from telemetry in Pix4Dmapper; applied EDSR to generate Digital Surface Models to estimate elevation.</span></li>
-                                    <button onclick="document.location='./assets/Flight Testing Lab Project Report.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-7">
-                            <div class="row">
-                                <h3>Aerial Carbon Emission Monitoring System</h3>
-                                <p class="fst-italic">Prof. Srinibas Karmakar | Aug 2023 – Nov 2023</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed a drone-deployed embedded payload with MQ7 and MQ135 sensors, utilizing nRF24L01 for real-time RF telemetry.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Developed an ascent time trajectory algorithm and altitude state estimation via BMP280 and dynamic atmospheric models.</span></li>
-                                    <button onclick="document.location='./assets/Innovation Lab Project Report.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-8">
-                            <div class="row">
-                                <h3>CFD Analysis of Sports Ball Aerodynamics</h3>
-                                <p class="fst-italic">Prof. Sunil Manohar Dash | Jan 2024 – Apr 2024</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Simulated flow around golf ball &amp; basketball (with &amp; without spin) in ANSYS Fluent and analyzed aerodynamic coefficients.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Investigated dimple effects on golf ball aerodynamics by varying size parameters and Magnus effect on basketball's trajectory.</span></li>
-                                    <button onclick="document.location='./assets/Flow around basketball and golfball.pptx'" class="btn-resume animate__animated animate__fadeInUp">Presentation</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-9">
-                            <div class="row">
-                                <h3>Design and Analysis of a Quad-Wing Flapping Prototype</h3>
-                                <p class="fst-italic">Prof. Sandeep Saha | Aug 2023 – Nov 2023</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Designed and built a dragonfly-inspired quad-wing flapping prototype with a gear-slider mechanism for variable wing phase.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated a passive joint to allow wing rotation for realistic lift generation and conducted smoke visualization experiments.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Gauged force changes with varied wing beat frequencies and front-wing-hind-wing phase differences using precision sensors.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Analyzed spanwise and chordwise wing flexibility effects on lift using 3 different wing materials, utilizing a high-speed camera.</span></li>
-                                    <button onclick="document.location='./assets/Design Project Report 1.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report on Design and Analysis</button>
-                                    <button onclick="document.location='./assets/Design Project Report 2.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report on Study of Flexibility</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-10">
-                            <div class="row">
-                                <h3>Qualitative Study on Worthington Jets</h3>
-                                <p class="fst-italic">Prof. Sandeep Saha | Mar 2023 – Apr 2023</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Experimentally investigated the effects of hydrophobicity, impact velocity, and sphere size on Worthington jet characteristics.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Captured high-frame-rate video recordings to observe the surface closure phenomenon and recreated the Manu bomb effect.</span></li>
-                                    <button onclick="document.location='./assets/Qualitative Study on Worthington Jets.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                        <div class="tab-pane fade" id="projects-tab-11">
-                            <div class="row">
-                                <h3>Smart Irrigation System</h3>
-                                <p class="fst-italic">Prof. Manjunatha Mahadevappa | Feb 2022 – Mar 2022</p>
-                                <ul>
-                                    <li><i class="bi bi-check2-all"></i> <span>Implemented an automated irrigation system using Arduino, optimizing water usage based on soil moisture and temperature.</span></li>
-                                    <li><i class="bi bi-check2-all"></i> <span>Integrated and calibrated moisture sensor, LM35, and a water pump; developed embedded software to control irrigation.</span></li>
-                                    <button onclick="document.location='./assets/Smart Irrigation.pdf'" class="btn-resume animate__animated animate__fadeInUp">Report</button>
-                                </ul>
-                            </div>
-                        </div><!-- End Tab Content Item -->
-
-                    </div>
-                </div>
-            </section><!-- /Projects Section -->
-
-
-            <!-- Publications Section -->
-            <section id="publications" class="about section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Publications</h2>
-                    <p>What I've published</p>
-                </div><!-- End Section Title -->
-
-                <div class="container" data-aos="fade-up">
-                    <ol>
-                        <li style="margin-bottom: 0.75rem;">
-                            T. Kim, <strong>A. D. Menon</strong>, A. Trivedi, and D. Panagou, "Backup-Based Safety Filters: A Comparative Review of Backup CBF, Model Predictive Shielding, and gatekeeper," <em>arXiv preprint arXiv:2604.02401</em>, 2026.
-                            &nbsp;<a href="https://arxiv.org/abs/2604.02401" target="_blank">[arXiv]</a>
-                        </li>
-                        <li style="margin-bottom: 0.75rem;">
-                            T. Kim, R. H. Kumar, <strong>A. D. Menon</strong>, T.-H. Lin, and D. Panagou, "SEAMLiS: Visibility-Aware Safety for Perception-Limited Multi-Robot Exploration," <em>arXiv preprint arXiv:2607.09959</em>, 2026.
-                            &nbsp;<a href="https://arxiv.org/abs/2607.09959" target="_blank">[arXiv]</a>
-                        </li>
-                        <li style="margin-bottom: 0.75rem;">
-                            N. K. Singh, S. Pal, <strong>A. D. Menon</strong>, and S. Hota, "Impact Angle Constrained Guidance Laws for Stationary Target Interception in 3D Space," in <em>AIAA SCITECH 2026 Forum</em>, 2026, p. 2348.
-                        </li>
-                    </ol>
-                </div>
-            </section><!-- /Publications Section -->
-
-
-            <!-- Contact Section -->
-            <section id="contact" class="contact section">
-
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Contact</h2>
-                    <p>How I can be reached</p>
-                </div><!-- End Section Title -->
-
-                <div class="container" data-aos="fade" data-aos-delay="100">
-                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                        <i class="bi bi-envelope flex-shrink-0"></i>
-                        <div>
-                            <h3>Email (Work)</h3>
-                            <a href="mailto:admenon@umich.edu">admenon@umich.edu</a>
-                        </div>
-                    </div><!-- End Info Item -->
-                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="150">
-                        <i class="bi bi-envelope flex-shrink-0"></i>
-                        <div>
-                            <h3>Email (Personal)</h3>
-                            <a href="mailto:aswindmenon@gmail.com">aswindmenon@gmail.com</a>
-                        </div>
-                    </div><!-- End Info Item -->
-
-                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-                        <i class="bi bi-linkedin flex-shrink-0"></i>
-                        <div>
-                            <h3>LinkedIn</h3>
-                            <a href="http://www.linkedin.com/in/aswin-d-menon-a13727277">View LinkedIn Profile</a>
-                        </div>
-                    </div><!-- End Info Item -->
-
-                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                        <i class="bi bi-mortarboard flex-shrink-0"></i>
-                        <div>
-                            <h3>Google Scholar</h3>
-                            <a href="https://scholar.google.com/citations?hl=en&user=5y3DSZAAAAAJ" target="_blank">View Google Scholar Profile</a>
-                        </div>
-                    </div>
-
-                </div>
-            </section><!-- /Contact Section -->
-
-        </main>
-
-        <footer id="footer" class="footer dark-background">
-            <div class="container">
-                <div class="social-links d-flex justify-content-center">
-                    <a href=""><i class="bi bi-envelope"></i></a>
-                    <a href=""><i class="bi bi-facebook"></i></a>
-                    <a href="http://www.linkedin.com/in/aswin-d-menon-a13727277"><i class="bi bi-linkedin"></i></a>
-                </div>
-                <div class="container">
+                </article>
                 </div>
             </div>
-        </footer>
+            </div>
+            <figure class="portrait"><img src="assets/Aswin_Menon.jpg" alt="Aswin D Menon"></figure>
+        </div>
+    </section>
 
-        <!-- Scroll Top -->
-        <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <section id="listing" class="screen" hidden>
+    <div class="container">
+      <h1 class="heading" id="listing-title"></h1>
+      <h2 class="year" id="listing-year"></h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
 
-        <!-- Preloader -->
-        <div id="preloader"></div>
+  <section id="detail" class="screen" hidden>
+    <article class="container detail" id="detail-content"></article>
+  </section>
+</main>
 
-        <!-- Vendor JS Files -->
-        <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-        <script src="assets/vendor/php-email-form/validate.js"></script>
-        <script src="assets/vendor/aos/aos.js"></script>
-        <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-        <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-        <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-        <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<footer class="contact">
+  <div class="container contact-inner">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <article><h3>Work Email</h3><a href="mailto:admenon@umich.edu">admenon@umich.edu</a></article>
+      <article><h3>Personal Email</h3><a href="mailto:aswindmenon@gmail.com">aswindmenon@gmail.com</a></article>
+      <article><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/aswin-d-menon-a13727277">View profile</a></article>
+      <article><h3>Google Scholar</h3><a href="https://scholar.google.com/citations?hl=en&user=5y3DSZAAAAAJ">View profile</a></article>
+    </div>
+  </div>
+</footer>
 
-        <!-- Main JS File -->
-        <script src="assets/js/main.js"></script>
+<script>
+const publications=[
+  {
+    id:"backup-safety-filters",
+    image:"assets/publication_backup_based_safety_filters.png",
+    title:"Backup-Based Safety Filters: A Comparative Review of Backup CBF, Model Predictive Shielding, and gatekeeper",
+    authors:"Taekyung Kim, <strong>Aswin D. Menon</strong>, Akshunn Trivedi, Dimitra Panagou",
+    meta:"Accepted at IEEE Conference on Decision and Control (CDC), 2026",
+    status:"Accepted",
+    abstract:"This paper revisits three backup-based safety filters—Backup Control Barrier Functions (Backup CBF), Model Predictive Shielding (MPS), and gatekeeper—through a unified comparative framework. Using a common safety-filter abstraction and shared notation, we make explicit both their common backup-policy structure and their key algorithmic differences. We compare the three methods through their filter-inactive sets, i.e., the states where the nominal policy is left unchanged. In particular, we show that MPS is a special case of gatekeeper, and we further relate gatekeeper to the interior of the Backup CBF inactive set within the implicit safe set. This unified view also highlights a key source of conservatism in backup-based safety filters: safety is often evaluated through the feasibility of a backup maneuver, rather than through the nominal policy's continued safe execution. The paper is intended as a compact tutorial and review that clarifies the theoretical connections and differences among these methods.",
+    links:[
+      ["arXiv","https://arxiv.org/abs/2604.02401"],
+      ["PDF","https://arxiv.org/pdf/2604.02401"],
+      ["Paper Website","https://www.taekyung.me/backup-safety-filters"]
+    ]
+  },
+  {
+    id:"impact-angle-scitech",
+    image:"assets/publication_Impact_angle_constrained_guidance_laws_scitech.png",
+    title:"Impact Angle Constrained Guidance Laws for Stationary Target Interception in 3D Space",
+    authors:"N. K. Singh, S. Pal, <strong>Aswin D. Menon</strong>, S. Hota",
+    meta:"AIAA SCITECH 2026 Forum, Paper 2026-2348",
+    status:"Published",
+    abstract:"Interception of stationary targets with all possible impact angles is presented in three-dimensional (3D) space considering the field-of-view (FOV) constraint of the onboard seeker to make it feasible for practical applications. A four-stage Pure Proportional Navigation (PPN) guidance law is proposed to achieve all impact angles in 3D space. The proposed guidance law formulates the 3D problem into two planar engagement problems. The PPN with navigation gain N = 2 is used on the first plane to intercept a virtual target and then on the second plane, a biased PPN algorithm along with a single stage/two-stage PPN is used to intercept the target. The proposed guidance law is simulated using a kinematic model of a missile and compared with the two-plane-segregated two-planar-phase integrated guidance law. The effectiveness of the proposed guidance scheme is seen from the results.",
+    links:[["AIAA Paper","https://arc.aiaa.org/doi/10.2514/6.2026-2348"]]
+  },
+  {
+    id:"seamlis",
+    image:"assets/publication_seamlis.png",
+    title:"SEAMLiS: Visibility-Aware Safety for Perception-Limited Multi-Robot Exploration",
+    authors:"Taekyung Kim, Rahul H. Kumar, <strong>Aswin D. Menon</strong>, Tzu-Hsiang Lin, Dimitra Panagou",
+    meta:"Under review at The International Journal of Robotics Research, 2026",
+    status:"Under Review",
+    abstract:"Autonomous exploration in unknown environments is typically driven by informative frontiers, viewpoints, or trajectories, while local safety controllers avoid obstacles represented in the current map. Under finite sensing range and limited field of view, this separation can be unsafe: an exploration stack may plan optimistically through unobserved space and steer the sensor toward information gain rather than along the direction of motion, causing hidden obstacles to be detected too late for bounded-actuation avoidance. This paper presents SEAMLiS (Safe Exploration for Autonomous Multi-Robot Systems Under Limited Sensing), a modular execution-layer safety framework for decentralized multi-robot exploration. SEAMLiS preserves the upstream exploration stack, including the goal allocator and local planner, and enforces safety at the execution layer through perception-aware attitude and positional filters. A gatekeeper-based attitude filter switches between a visibility-promoting yaw policy and a velocity-tracking backup policy to preserve visibility of the critical known-free/unknown boundary with sufficient braking margin. A Control Barrier Function (CBF)-based positional filter then avoids known obstacles, newly detected obstacles, and other robots. We provide sufficient collision-avoidance conditions and validate the framework in randomized simulation, Isaac Sim, and Crazyflie hardware experiments. Results show collision-free exploration across tested single- and multi-robot settings while retaining much of the efficiency of visibility-promoting yaw control.",
+    links:[
+      ["arXiv","https://arxiv.org/abs/2607.09959"],
+      ["PDF","https://arxiv.org/pdf/2607.09959"],
+      ["Paper Website","https://www.taekyung.me/seamlis"]
+    ]
+  },
+  {
+    id:"three-dimensional-iacg",
+    image:"assets/publication_3d_iacg_fov_constraints_aeronautical_journal.png",
+    title:"Three-Dimensional Impact Angle Control Guidance Law with Field-of-View Constraint",
+    authors:"<strong>Aswin D. Menon</strong>, Sayantan Pal, Sikha Hota",
+    meta:"Under review at The Aeronautical Journal, 2026",
+    status:"Under Review",
+    abstract:"This paper presents a novel impact angle control guidance law to address the challenge of achieving any desired impact angle while satisfying the seeker's Field Of View (FOV) limit and maintaining acceleration continuity. The guidance problem is decomposed into two two-dimensional (2D) engagement planes. In the first plane, a pure proportional navigation guidance (PNG) law is employed toward a virtual target to align the missile velocity vector with the line-of-sight (LOS) to the target. In the second plane, a two-stage time-varying biased PNG (TVBPN) strategy is utilized to accurately shape the trajectory and achieve the desired terminal impact angle while maintaining compliance with FOV limitations. The position of the virtual target point ensures a smooth and continuous lateral acceleration at the transition between the first and second stages. The effectiveness and feasibility of the proposed law were validated through numerical simulations.",
+    links:[
+      ["arXiv","https://arxiv.org/abs/2611.20266"],
+      ["PDF","https://arxiv.org/pdf/2611.20266"]
+    ]
+  },
+  {
+    id:"event-triggered-gatekeeper",
+    image:"assets/publication_et_gk_acc_2027.png",
+    title:"Event-Triggered gatekeeper for Computationally Efficient Backup-Based Safety Filtering",
+    authors:"<strong>Aswin D. Menon</strong>, Taekyung Kim, Dimitra Panagou",
+    meta:"Under review at 2027 American Control Conference",
+    status:"Under Review",
+    abstract:"This work presents Event-Triggered gatekeeper (ET-GK), which reduces the computational cost of the standard gatekeeper safety filter. gatekeeper keeps a potentially unsafe nominal controller safe by checking, at every time step and over a time horizon, whether a backup maneuver can still bring the system to safety, and switching to that backup when it can no longer do so. For constrained nonlinear systems, the switching-time search can become computationally expensive when generating the backup portion of each candidate trajectory is itself costly. We show that this repeated search is often unnecessary, and introduce an event-triggering rule that decides online when a search is actually needed. We formally prove that, between searches, safety and recursive feasibility are preserved. Simulations of a robot navigating a cluttered environment show that ET-GK achieves comparable closed-loop behavior to the gatekeeper while reducing the switching-time search rate and the mean computation time.",
+    links:[["Submitted Paper","assets/2026_ACC__ET_GK__Initial_Submitted_Version_.pdf"]]
+  },
+  {
+    id:"vtol-event-triggered-gatekeeper",
+    image:"assets/publication_et_gk_aiaa_aviation_2027.png",
+    title:"Computationally Efficient and Safe Urban VTOL Aircraft Flight Under Wind Disturbances via Event-Triggered gatekeeper",
+    authors:"<strong>Aswin D. Menon</strong>, Taekyung Kim, Dimitra Panagou",
+    meta:"Under review at AIAA AVIATION 2027 Forum",
+    status:"Under Review",
+    abstract:"This work demonstrates Event-Triggered gatekeeper (ET-GK) on a vertical-takeoff-and-landing (VTOL) aircraft operating in an urban environment. ET-GK is a backup-based safety filter. Like the standard gatekeeper algorithm, it searches for the latest valid switching time from the nominal policy to the backup policy. However, ET-GK repeats this search only when the remaining switching time approaches expiration, thereby reducing computational cost. Preliminary simulations demonstrate obstacle avoidance and asynchronous execution of the gatekeeper switching-time search, and show that ET-GK remains safe while reducing the mean computation time.",
+    links:[["Submitted Paper","assets/2027_Aviation_Forum__ET_GK_Initial_Submission.pdf"]]
+  }
+];
 
-    </body>
+const experiences=[
+  {
+    id:"graduate-research",
+    image:"assets/experience_graduate_research_prof_panagou.png",
+    title:"Graduate Research | Distributed Autonomous Systems and Control Lab",
+    meta:"Prof. Dimitra Panagou | September 2025 – Present",
+    bullets:[
+      "Developed a common framework for Backup CBF, Model Predictive Shielding, and gatekeeper, comparing their filter-inactive sets, theoretical relationships, and sources of conservatism.",
+      "Implemented SEAMLiS by combining a visibility-aware attitude filter with a positional safety filter for decentralized exploration with limited sensing range and field of view.",
+      "Developed an event condition that repeats the gatekeeper switching-time search only when required, while preserving safety and recursive feasibility between searches.",
+      "Applied Event-Triggered gatekeeper to urban VTOL flight around buildings under wind disturbances and evaluated its effect on safety-filter computation."
+    ],
+    related:["backup-safety-filters","seamlis","event-triggered-gatekeeper","vtol-event-triggered-gatekeeper"]
+  },
+  {
+    id:"magna",
+    image:"assets/experience_magna_internship.jpg",
+    title:"Engineering Intern | ADAS Features Algorithm Development Team",
+    meta:"Magna Electronics Inc. | May 2026 – August 2026",
+    bullets:[
+      "Integrated Trained Parking Assist with the existing low-speed feature model by resolving parameter conflicts, configuring recorded signals, and combining the TPA and FAPA transmit interfaces. The integrated behavior was tested on the vehicle.",
+      "Tuned the TPA velocity controller using vehicle tests and log analysis. I also tested the transition from pedal-based commands to the ULC acceleration interface and analyzed trajectory replay against both time and path position.",
+      "Investigated non-volatile trajectory storage on the dSPACE MicroAutoBox and defined a RAM-to-flash data flow and power-cycle test procedure for a recorded trajectory matrix.",
+      "Reviewed the Frenet-frame planner, including candidate generation, curvature and collision checks, and perception-map handling. I also calibrated the ACC curve-speed lookup tables through repeated CarMaker simulations."
+    ],
+    links:[["Internship Report","assets/Experience_Magna_Internship_Report_Aswin_Menon.pdf"]]
+  },
+  {
+    id:"undergraduate-research",
+    image:"assets/experience_undergraduate_research_prof_hota.png",
+    title:"Undergraduate Research | Unmanned Aerial Vehicles Lab",
+    meta:"Prof. Sikha Hota | August 2024 – July 2025",
+    bullets:[
+      "Implemented and compared Biased PNG, Two-Stage PNG, and time-to-go polynomial guidance laws for planar interception with terminal-angle and seeker field-of-view requirements.",
+      "Extended the engagement to three dimensions by dividing it into two planar phases and selecting virtual-target positions that avoid acceleration discontinuities during the phase transition.",
+      "Developed a three-stage 3D impact-angle guidance law for arbitrary terminal directions. Simulations covered different launch and impact conditions while evaluating look-angle limits, acceleration continuity, and control effort."
+    ],
+    links:[["Research Report","assets/BTP2_Report_Aswin D Menon_final.pdf"]],
+    related:["impact-angle-scitech","three-dimensional-iacg"]
+  },
+  {
+    id:"hal-research",
+    image:"assets/experience_hal_rwr_dc_research_intern.png",
+    title:"Research Intern | Control Law Group | RWR&DC",
+    meta:"Hindustan Aeronautics Ltd | May 2024 – July 2024",
+    bullets:[
+      "Studied the helicopter flight-control architecture and compared static and dynamic rotor-inflow models for transient control inputs.",
+      "Integrated the Pitt-Peters dynamic-inflow equations into the in-house helicopter simulator for near-zero advance-ratio flight. The inflow states were propagated using a fourth-order Runge-Kutta method within the simulator.",
+      "Simulated collective-stick-up and collective-stick-dump responses and compared them with available flight-test data. The model captured the transient inflow structure, although close agreement with the recorded response was not obtained."
+    ],
+    links:[
+      ["Report","assets/HAL_Internship_report.pdf"],
+      ["Certificate","assets/HAL Certificate 2.jpeg"]
+    ]
+  },
+  {
+    id:"hal-aircraft",
+    image:"assets/experience_hal_aircraft division.png",
+    title:"Summer Intern | Aircraft Division",
+    meta:"Hindustan Aeronautics Ltd | June 2023",
+    bullets:[
+      "Observed aircraft manufacturing from component machining and inspection through subassembly and final assembly.",
+      "Studied system-integration and production workflows for Hawk, Jaguar, and LCA Tejas aircraft."
+    ],
+    links:[["Certificate","assets/HAL Certificate 1.jpeg"]]
+  }
+];
 
+const projects=[
+  {
+    id:"mpc",
+    image:"assets/project_acad_proj_mpc_prof_kolmanovsky.png",
+    title:"Academic Project | Model Predictive Control",
+    meta:"Prof. Ilya Kolmanovsky | Jan 2026 – April 2026",
+    bullets:[
+      "Designed a constrained MPC for vehicle yaw-rate tracking through active front steering. The controller tracked alternating commands while enforcing bounds on steering, steering increments, lateral velocity, yaw rate, and front and rear tire slip.",
+      "Derived the condensed quadratic program and implemented a dual projected-gradient solver. The custom solver was checked against MATLAB's quadprog before being used in closed-loop simulations.",
+      "Applied incremental MPC to a constrained mass-spring system and studied the effects of plant-model mismatch, limited control authority, and soft constraints introduced through penalized slack variables."
+    ],
+    links:[["Report","assets/Report_Academic_Project_MPC_Prof_Kolmanovsky.pdf"]]
+  },
+  {
+    id:"nonlinear-control",
+    image:"assets/project_acad_proj_nonlinear_control_inverted_pendulum.png",
+    title:"Academic Project | Nonlinear Control of an Inverted Pendulum",
+    meta:"Prof. Inigo Incer | Jan 2026 – April 2026",
+    bullets:[
+      "Derived the nonlinear cart-pendulum equations and designed a pole-placement controller from the upright linearization. Controllability and local asymptotic stability of the nonlinear closed loop were verified.",
+      "Compared the linear and nonlinear responses over increasing initial pendulum angles to examine where the linearization-based controller could recover the nonlinear plant.",
+      "Designed a Luenberger observer using pendulum-angle and cart-position measurements, then compared linear and nonlinear observer models in the observer-based controller."
+    ],
+    links:[["Report","assets/Report_Academic_Project_Nonlinear_Control_of_an_Inverted_Pendulum_Prof_Incer.pdf"]]
+  },
+  {
+    id:"unitree-go2",
+    image:"assets/project_unitree_go2_trajectory tracking.png",
+    title:"Unitree Go2 High-Speed Trajectory Controller",
+    meta:"Dimensional OS (Open Source) | Feb 2026",
+    bullets:[
+      "<strong>Velocity Profiler:</strong> Pre-calculates a smooth speed map for the generated path using a centripetal acceleration limit of 2.5 m/s², automatically reducing speed for sharp turns.",
+      "<strong>Pure Pursuit Controller:</strong> Uses an adaptive lookahead distance from 0.2 m to 0.5 m based on velocity to provide stable geometric tracking.",
+      "<strong>PID Cross-Track Controller:</strong> Works with Pure Pursuit to eliminate lateral drift and keep the robot on the path.",
+      "Upgraded the control architecture from a 10 Hz reactive model to a 100 Hz setup with a ROS adapter."
+    ],
+    links:[["Simulation Video","assets/Simulations_Project_Unitree_Go2_Trajectory_controller.mov"]]
+  },
+  {
+    id:"online-learning",
+    image:"assets/project_acad_proj_online_learning_prof_tzoumas.png",
+    title:"Academic Project | Online Learning for Control",
+    meta:"Prof. Vasileios Tzoumas | Sep 2025 – Dec 2025",
+    bullets:[
+      "Implemented nonlinear trajectory-tracking MPC for Crazyflie quadrotors in ROS 2 and Gazebo using CasADi and acados-generated solvers.",
+      "Extended the controller to SSI-MPC using random Fourier features and an online gradient update to estimate unmodeled acceleration dynamics. The learned residual was included in the MPC prediction model.",
+      "Compared nominal and learning-based MPC under wind and mass mismatch. Mean position error decreased in both wind cases, while a separate adaptive predictor generated horizon references for moving-target tracking."
+    ],
+    links:[["Report","assets/Report_Academic_Project_Online_Learning_for_Control_Prof_Tzoumas.pdf"]]
+  },
+  {
+    id:"navigation-guidance",
+    image:"assets/project_acad_proj_nav_and_guidance_prof_falcone.png",
+    title:"Academic Project | Aerospace Navigation and Guidance",
+    meta:"Prof. Giusy Falcone | Sep 2025 – Dec 2025",
+    bullets:[
+      "Implemented Kalman and extended Kalman filters for range-based position fixing, quadrotor inertial navigation, and satellite-state estimation from range and angular measurements.",
+      "Studied inertial drift and the effect of intermittent motion-capture updates. More frequent position measurements kept the estimated quadrotor trajectory closer to the reference.",
+      "Simulated direct, constant-bearing, and proportional pursuit under noisy measurements and target maneuvers, and compared ideal kinematic engagement models with models that include vehicle dynamics."
+    ],
+    links:[["Report","assets/Report_Academic_Project_Aerospace_Navigation and Guidance_Prof_falcone.pdf"]]
+  },
+  {
+    id:"aerial-mapping",
+    image:"assets/project_aerial_2d_mapping.png",
+    title:"Aerial 2D Mapping and Estimation of Forest Area Cover",
+    meta:"Prof. Sandeep Saha | Jan 2024 – Apr 2024",
+    bullets:[
+      "Processed geotagged UAV imagery in Pix4Dmapper to generate a true-scale orthomosaic for forest-cover analysis.",
+      "Trained a U-Net for forest segmentation and created improved image masks in Label Studio after finding inconsistencies in the initial online dataset.",
+      "Explored EDSR super-resolution for aerial images and a random-forest workflow for constructing a Digital Surface Model from spatial and height measurements."
+    ],
+    links:[["Report","assets/Flight Testing Lab Project Report.pdf"]]
+  },
+  {
+    id:"carbon-monitoring",
+    image:"assets/project_aerial_carbon_emission_monitoring.png",
+    title:"Aerial Carbon Emission Monitoring System",
+    meta:"Prof. Srinibas Karmakar | Aug 2023 – Nov 2023",
+    bullets:[
+      "Built a portable airborne sensing module using MQ135 and MQ7 gas sensors, a BMP280 pressure sensor, GPS, and nRF24L01 telemetry.",
+      "Developed an ascent-time and velocity model for the original helium-balloon concept. The platform was later changed to a drone because of cost and logistical constraints.",
+      "Demonstrated wireless pollutant and altitude measurements during an ascent and descent of approximately 26 metres on campus. The short flight verified the sensing and telemetry pipeline but limited conclusions about wider pollution patterns."
+    ],
+    links:[["Report","assets/Innovation Lab Project Report.pdf"]]
+  },
+  {
+    id:"sports-aerodynamics",
+    image:"assets/project_cfd_analysis_sport_balls.png",
+    title:"CFD Analysis of Sports Ball Aerodynamics",
+    meta:"Prof. Sunil Manohar Dash | Jan 2024 – Apr 2024",
+    bullets:[
+      "Performed transient-flow studies for a rotating basketball and a dimpled golf ball, selecting simulation time steps from estimated vortex-shedding frequencies.",
+      "Examined the Magnus effect on the basketball and studied how golf-ball dimples, including their diameter and depth, affect flow separation, wake size, and drag.",
+      "Compared the aerodynamic behavior of smooth and dimpled golf balls and supported the simulations with simple ball-flight demonstrations."
+    ],
+    links:[["Presentation","assets/Flow around basketball and golfball.pptx"]]
+  },
+  {
+    id:"flapping-wing",
+    image:"assets/project_design_analysis_flapping_wing.png",
+    title:"Design and Analysis of a Quad-Wing Flapping Prototype",
+    meta:"Prof. Sandeep Saha | Aug 2023 – Nov 2023",
+    bullets:[
+      "Designed and assembled a dragonfly-inspired four-wing prototype driven by a DC motor, bevel gears, and a slider mechanism. Passive joints allowed the wings to rotate by approximately 90 degrees during each stroke.",
+      "Used a force sensor, high-speed video, and smoke visualization to study the flapping motion. The smoke flow was too turbulent for reliable qualitative aerodynamic conclusions.",
+      "Compared wings made from one, four, and seven Mylar layers at a 1.5 Hz wingbeat frequency. The four-layer configuration produced the largest measured force difference, although the absolute readings also included inertial effects."
+    ],
+    links:[
+      ["Design Report","assets/Design Project Report 1.pdf"],
+      ["Flexibility Report","assets/Design Project Report 2.pdf"]
+    ]
+  },
+  {
+    id:"worthington-jets",
+    image:"assets/project_qual_study_worthington_jets.png",
+    title:"Qualitative Study on Worthington Jets",
+    meta:"Prof. Sandeep Saha | Mar 2023 – Apr 2023",
+    bullets:[
+      "Recorded sphere entry, cavity formation, pinch-off, and jet breakup at 100 frames per second using hydrophilic marbles and oil-coated hydrophobic marbles.",
+      "Compared surface wettability, impact velocity, and sphere size. Hydrophobic and larger spheres produced larger cavities and higher jets, while sufficiently high impact velocity could cause surface closure and impede the jet.",
+      "Recreated the upward launch of a ping-pong ball by placing it above a tennis ball before water entry, allowing the collapsing cavity and emerging jet to transfer momentum to the smaller ball."
+    ],
+    links:[["Report","assets/Qualitative Study on Worthington Jets.pdf"]]
+  },
+  {
+    id:"smart-irrigation",
+    image:"assets/project_smart_irrigation_systems.png",
+    title:"Smart Irrigation System",
+    meta:"Prof. Manjunatha Mahadevappa | Feb 2022 – Mar 2022",
+    bullets:[
+      "Built an Arduino-based irrigation controller using an LM35 temperature sensor, soil-moisture sensor, relay, water pump, LCD, and status LEDs.",
+      "Programmed the pump to operate only when the temperature exceeded 37.5°C and soil moisture fell below 50%. The LCD displayed the temperature and pump state.",
+      "Verified the expected control logic on the physical circuit and used a separate power source for the pump. The demonstration thresholds were crop-specific and would need recalibration for practical use."
+    ],
+    links:[["Report","assets/Smart Irrigation.pdf"]]
+  }
+];
+
+const groups={publications,experience:experiences,projects};
+const labels={publications:"Publications",experience:"Experience",projects:"Projects"};
+const singular={publications:"publication",experience:"experience",projects:"project"};
+const plural={publication:"publications",experience:"experience",project:"projects"};
+const screens=[...document.querySelectorAll(".screen")];
+const cards=document.querySelector("#cards");
+const detail=document.querySelector("#detail-content");
+const linkHTML=items=>(items||[]).map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join("");
+const bulletsHTML=items=>(items||[]).map(item=>`<li>${item}</li>`).join("");
+
+function show(id){
+  screens.forEach(screen=>screen.hidden=screen.id!==id);
+  document.querySelectorAll("[data-nav]").forEach(link=>link.classList.toggle("active",location.hash.startsWith(`#${link.dataset.nav}`)));
+  scrollTo(0,0);
+}
+
+function renderList(type){
+  const items=groups[type];
+  document.querySelector("#listing-title").textContent=labels[type];
+  const year=document.querySelector("#listing-year");
+  year.textContent=type==="publications"?"2026":"";
+  year.hidden=type!=="publications";
+  cards.innerHTML=items.map(item=>`
+    <a class="card" href="#${singular[type]}/${item.id}">
+      <img src="${item.image}" alt="">
+      <div>
+        <h2>${item.title}</h2>
+        ${item.authors?`<p>${item.authors}</p>`:""}
+        <p class="meta">${item.meta}</p>
+        ${item.status?`<p class="status">${item.status}</p>`:""}
+      </div>
+    </a>`).join("");
+  show("listing");
+}
+
+function renderDetail(type,id){
+  const item=groups[plural[type]].find(entry=>entry.id===id);
+  if(!item)return renderList(plural[type]);
+  const related=(item.related||[]).map(pubId=>{
+    const pub=publications.find(entry=>entry.id===pubId);
+    return `<a href="#publication/${pub.id}">${pub.title}</a>`;
+  }).join("");
+  detail.innerHTML=`
+    <a class="back" href="#${plural[type]}">← Back</a>
+    <img class="detail-image" src="${item.image}" alt="">
+    <h1>${item.title}</h1>
+    ${item.authors?`<p>${item.authors}</p>`:""}
+    <p class="meta">${item.meta}</p>
+    ${item.status?`<p class="status">${item.status}</p>`:""}
+    ${item.abstract?`<h2>Abstract</h2><p>${item.abstract}</p>`:""}
+    ${item.bullets?`<h2>Details</h2><ul>${bulletsHTML(item.bullets)}</ul>`:""}
+    ${related?`<h2>Related Publications</h2><div class="related">${related}</div>`:""}
+    ${item.links?`<div class="links">${linkHTML(item.links)}</div>`:""}`;
+  show("detail");
+}
+
+function route(){
+  const [page,id]=location.hash.slice(1).split("/");
+  if(!page||page==="about")return show("about");
+  if(plural[page]&&id)return renderDetail(page,id);
+  if(groups[page])return renderList(page);
+  show("about");
+}
+
+document.querySelector("#more-button").onclick=()=>{
+  const more=document.querySelector("#more");
+  more.hidden=!more.hidden;
+  document.querySelector("#more-button").textContent=more.hidden?"Read More":"Read Less";
+};
+
+addEventListener("hashchange",route);
+route();
+</script>
+</body>
 </html>
