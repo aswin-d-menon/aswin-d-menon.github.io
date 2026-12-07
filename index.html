@@ -206,7 +206,7 @@ const publications=[
     meta:"Under review at 2027 American Control Conference",
     status:"Under Review",
     abstract:"This work presents Event-Triggered gatekeeper (ET-GK), which reduces the computational cost of the standard gatekeeper safety filter. gatekeeper keeps a potentially unsafe nominal controller safe by checking, at every time step and over a time horizon, whether a backup maneuver can still bring the system to safety, and switching to that backup when it can no longer do so. For constrained nonlinear systems, the switching-time search can become computationally expensive when generating the backup portion of each candidate trajectory is itself costly. We show that this repeated search is often unnecessary, and introduce an event-triggering rule that decides online when a search is actually needed. We formally prove that, between searches, safety and recursive feasibility are preserved. Simulations of a robot navigating a cluttered environment show that ET-GK achieves comparable closed-loop behavior to the gatekeeper while reducing the switching-time search rate and the mean computation time.",
-    links:[["Submitted Paper","assets/2026_ACC__ET_GK__Initial_Submitted_Version_.pdf"]]
+    links:[["Paper Website", "https://admenon1.github.io/et-gk/"], ["Submitted Paper","assets/2026_ACC__ET_GK__Initial_Submitted_Version_.pdf"]]
   },
   {
     id:"vtol-event-triggered-gatekeeper",
@@ -216,7 +216,7 @@ const publications=[
     meta:"Under review at AIAA AVIATION 2027 Forum",
     status:"Under Review",
     abstract:"This work demonstrates Event-Triggered gatekeeper (ET-GK) on a vertical-takeoff-and-landing (VTOL) aircraft operating in an urban environment. ET-GK is a backup-based safety filter. Like the standard gatekeeper algorithm, it searches for the latest valid switching time from the nominal policy to the backup policy. However, ET-GK repeats this search only when the remaining switching time approaches expiration, thereby reducing computational cost. Preliminary simulations demonstrate obstacle avoidance and asynchronous execution of the gatekeeper switching-time search, and show that ET-GK remains safe while reducing the mean computation time.",
-    links:[["Submitted Paper","assets/2027_Aviation_Forum__ET_GK_Initial_Submission.pdf"]]
+    links:[["Paper Website", "https://admenon1.github.io/et-gk-vtol/"], ["Submitted Paper","assets/2027_Aviation_Forum__ET_GK_Initial_Submission.pdf"]]
   }
 ];
 
